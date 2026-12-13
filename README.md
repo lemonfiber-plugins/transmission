@@ -9,7 +9,7 @@ Without it: No torrent downloads.
 lemonfiber installs Transmission with the adapter this repository holds, which
 speaks lemonfiber's `download.torrent` contract in front of Transmission: a Rust
 crate built on the core's adapter kit, into the image
-`ghcr.io/lemonfiber/transmission-adapter`, published from every commit on `main`
+`ghcr.io/lemonfiber-plugins/transmission`, published from every commit on `main`
 and from each tag the release train cuts. lemonfiber reaches Transmission through
 this adapter alone. The adapter asks Transmission's JSON-RPC interface at
 `/transmission/rpc` for what it is downloading and seeding, stops and starts it,
