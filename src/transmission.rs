@@ -114,6 +114,7 @@ impl Transmission {
             headers: Vec::new(),
             body: None,
             pinned: None,
+            deadline: None,
         };
         self.endpoint.send(&request).await.is_ok_and(|response| {
             response.is_success() || [UNAUTHORISED, STALE_SESSION].contains(&response.status)
@@ -151,6 +152,7 @@ impl Transmission {
             headers,
             body: Some(body.to_owned()),
             pinned: None,
+            deadline: None,
         }
     }
 
