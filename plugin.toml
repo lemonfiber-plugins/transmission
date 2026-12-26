@@ -22,8 +22,15 @@ listens     = 9091
 health      = { kind = "http", path = "/transmission/web/", timeout_s = 60 }
 criticality = "core"
 memory_mib  = 200
-reaches     = "trackers and peers, through the tunnel"
-asks_for    = "Announces to a torrent's trackers and exchanges data with peers, which is what a torrent client is; all of it inside gluetun's network, so it stops when the tunnel does."
+# While it is recorded, it starts over settings that turn off its peer discovery, the DHT
+# and local, which no recording may reach (ARCH-R957), and ip4.transmissionbt.com, where it
+# asks for its own address, is answered by a stand-in that holds no answer (ARCH-R947). An
+# install starts it over the settings it ships.
+recorded_replacements = { "settings.json" = "recording/transmission/settings.json" }
+stand_ins   = { "ip4.transmissionbt.com" = "stand-ins/ip4.transmissionbt.com.json" }
+trusts      = "/etc/ssl/certs/ca-certificates.crt"
+reaches     = "trackers and peers, and transmissionbt.com for where to find peers and for its own address, all through the tunnel"
+asks_for    = "Announces to a torrent's trackers and exchanges data with peers, which is what a torrent client is; asks dht.transmissionbt.com for the first peers of its DHT, and ip4.transmissionbt.com for its own address; all of it inside gluetun's network, so it stops when the tunnel does."
 takes_data  = true
 user_mode   = "puid-env"
 network     = { via = "network.egress-guard" }

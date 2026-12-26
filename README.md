@@ -35,6 +35,8 @@ in `categories.json` in its own configuration directory.
 | --- | --- |
 | `plugin.toml` | The plugin's manifest |
 | `config/transmission/` | The `settings.json` Transmission starts with, which downloads under `/data`, and the two files the RPC account is written into |
+| `recording/transmission/` | The `settings.json` Transmission is recorded over in place of its starting one: the same file with the DHT and local peer discovery off, so a recording reaches nothing outside it |
+| `stand-ins/` | What answers `ip4.transmissionbt.com` while a recording runs: nothing it holds |
 | `recordings/transmission/` | The responses its proofs are held to |
 | `src/` | The adapter |
 | `conformance/download.torrent@1/` | The adapter's answer to each conformance case, in front of the pinned Transmission |
