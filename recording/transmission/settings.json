@@ -1,0 +1,9 @@
+{
+    "dht-enabled": false,
+    "download-dir": "/data/downloads/complete",
+    "incomplete-dir": "/data/downloads/incomplete",
+    "incomplete-dir-enabled": true,
+    "lpd-enabled": false,
+    "port-forwarding-enabled": false,
+    "watch-dir-enabled": false
+}
