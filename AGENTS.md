@@ -11,7 +11,7 @@
 
 Transmission as a first-party lemonfiber plugin, the torrent client that stands in
 for qBittorrent where `F14-R31` proves `download.torrent` by a substitute:
-`plugin.toml` and the adapter that speaks the `download.torrent@1` contract in
+`plugin.toml` and the adapter that speaks the `download.torrent@1.2` contract in
 front of Transmission. The adapter is the Rust crate at the root, built on
 `lemonfiber-adapter-kit` from the core at the commit `Cargo.toml` pins, into the
 image the `Dockerfile` builds. `release.yml` publishes that image from every
