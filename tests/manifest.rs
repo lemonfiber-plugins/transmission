@@ -65,3 +65,19 @@ fn transmission_reads_its_rpc_account_from_files_holding_only_the_minted_secrets
         ]
     );
 }
+
+#[test]
+fn a_download_with_no_category_starts_and_completes_below_the_data_folder() {
+    let settings: serde_json::Value =
+        serde_json::from_str(include_str!("../config/transmission/settings.json"))
+            .unwrap_or_default();
+    assert_eq!(
+        ["download-dir", "incomplete-dir", "incomplete-dir-enabled"]
+            .map(|name| settings.get(name).cloned()),
+        [
+            Some("/data/downloads/complete".into()),
+            Some("/data/downloads/incomplete".into()),
+            Some(true.into()),
+        ]
+    );
+}
